@@ -18,36 +18,37 @@ import { Link, NavLink } from "react-router";
 import { AuthContext } from "@/Context/AuthContext";
 import toast from "react-hot-toast";
 
+
 const linksItems = [
   {
     route: "/",
     name: "Home",
-    icon: <FaHome />,
+    icon: <FaHome color="#2563EB"/>,
   },
   {
     route: "/add-medicine",
     name: "Add Medicine",
-    icon: <FiPlus />,
+    icon: <FiPlus color="#059669"/>,
   },
   {
     route: "/about-us",
     name: "About Us",
-    icon: <FaInfoCircle />,
+    icon: <FaInfoCircle color="#752759"/>,
   },
   {
     route: "/services",
     name: "Services",
-    icon: <FaStethoscope />,
+    icon: <FaStethoscope color="#0D9488"/>,
   },
   {
     route: "/how-it-works",
     name: "How It Works",
-    icon: <FaCog />,
+    icon: <FaCog color="#D97706" />,
   },
   {
     route: "/contact",
     name: "Contact Us",
-    icon: <FaEnvelope />,
+    icon: <FaEnvelope  color="#e11D48"/>,
   },
 ];
 
@@ -138,7 +139,7 @@ const Header = () => {
 
       {/* Mobile Nav */}
       <div
-        className={`md:hidden shadow-2xl bg-background h-screen max-w-70 fixed top-0 bottom-0  z-50 text-xl transition-all ease-in-out duration-400  ${manuToggled ? "translate-x-0" : "-translate-x-full"}`}
+        className={`md:hidden shadow-2xl bg-background h-screen min-w-72 fixed top-0 bottom-0  z-50 text-xl transition-all ease-in-out duration-400  ${manuToggled ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex justify-between py-3 mx text-primary items-center ">
           <div>
@@ -157,7 +158,7 @@ const Header = () => {
 
           {linksItems?.map((link) => (
             <li>
-              <NavLink to={link.route} className={'flex items-center gap-2 bg-background  border border-border p-2 '}><span className=" border-2 p-2 rounded-sm">{link.icon}</span>{link.name}</NavLink>
+              <NavLink to={link.route} className={'flex items-center gap-2 bg-background  border border-border p-2 hover:font-semibold'}><span className={`border-2 p-2 rounded-sm `}>{link.icon}</span>{link.name}</NavLink>
             </li>
           ))}
         </ul>
